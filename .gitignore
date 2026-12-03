@@ -1,0 +1,15 @@
+/dist/
+node_modules/
+coverage/
+*.log
+.DS_Store
+.env
+.env.*
+.envrc
+.direnv/
+!.env.example
+!.env.sample
+!.env.template
+!.env.*.example
+!.env.*.sample
+!.env.*.template

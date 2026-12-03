@@ -1,0 +1,52 @@
+{
+  "project_shape": "frontend",
+  "language": "JavaScript ES modules",
+  "source_extensions": [
+    ".js"
+  ],
+  "build_command": "npm run build",
+  "run_command": "npm start",
+  "testing": "deferred",
+  "workflow_checks": [
+    {
+      "workflow_id": "wav",
+      "command": "npm run demo -- wav"
+    },
+    {
+      "workflow_id": "encode",
+      "command": "npm run demo -- encode"
+    },
+    {
+      "workflow_id": "index",
+      "command": "npm run demo -- index"
+    },
+    {
+      "workflow_id": "seek",
+      "command": "npm run demo -- seek"
+    },
+    {
+      "workflow_id": "seed",
+      "command": "npm run demo -- seed"
+    },
+    {
+      "workflow_id": "partial",
+      "command": "npm run demo -- partial"
+    },
+    {
+      "workflow_id": "corrupt",
+      "command": "npm run demo -- corrupt"
+    },
+    {
+      "workflow_id": "quality",
+      "command": "npm run demo -- quality"
+    },
+    {
+      "workflow_id": "external",
+      "command": "npm run demo -- external"
+    },
+    {
+      "workflow_id": "export",
+      "command": "npm run demo -- export"
+    }
+  ]
+}

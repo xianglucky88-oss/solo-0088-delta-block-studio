@@ -1,0 +1,350 @@
+{
+  "name": "solo-0088-delta-block-studio",
+  "project_shape": "frontend",
+  "workflows": [
+    {
+      "id": "wav",
+      "name": "导入单声道",
+      "entry": "ui/app.js",
+      "steps": [
+        "选择单声道 PCM WAV",
+        "保留采样率和样本序列"
+      ],
+      "success": "保留采样率和样本序列",
+      "failure": "拒绝双声道来源",
+      "verification": "npm run demo -- wav",
+      "module_ids": [
+        "riff",
+        "wave-read",
+        "wave-format",
+        "mono-source"
+      ]
+    },
+    {
+      "id": "encode",
+      "name": "自适应差分编码",
+      "entry": "ui/app.js",
+      "steps": [
+        "选择 256 帧块长并重编码",
+        "等同输入获得相同码流"
+      ],
+      "success": "等同输入获得相同码流",
+      "failure": "采样规模与块参数受容器约束",
+      "verification": "npm run demo -- encode",
+      "module_ids": [
+        "encode",
+        "encode-block",
+        "quantizer",
+        "block-layout"
+      ]
+    },
+    {
+      "id": "index",
+      "name": "独立音块索引",
+      "entry": "ui/app.js",
+      "steps": [
+        "选择含尾部短块的合成样例",
+        "头部与帧计数能定位独立块"
+      ],
+      "success": "头部与帧计数能定位独立块",
+      "failure": "最后一个块记录实际长度",
+      "verification": "npm run demo -- index",
+      "module_ids": [
+        "file-header",
+        "open-blocks",
+        "read-block",
+        "block-layout"
+      ]
+    },
+    {
+      "id": "seek",
+      "name": "跨块范围试听",
+      "entry": "ui/app.js",
+      "steps": [
+        "读 251 至 273 帧窗口",
+        "只读两个块且样值等于全量解码的切片"
+      ],
+      "success": "只读两个块且样值等于全量解码的切片",
+      "failure": "空窗口或非法范围被拒绝",
+      "verification": "npm run demo -- seek",
+      "module_ids": [
+        "seek",
+        "decode",
+        "decode-block",
+        "frame-range"
+      ]
+    },
+    {
+      "id": "seed",
+      "name": "首帧独立恢复",
+      "entry": "ui/app.js",
+      "steps": [
+        "从中间块起始帧开始读",
+        "首帧依靠块内种子恢复"
+      ],
+      "success": "首帧依靠块内种子恢复",
+      "failure": "无需上一块的预测器状态",
+      "verification": "npm run demo -- seed",
+      "module_ids": [
+        "initial-seed",
+        "read-block",
+        "predictor",
+        "decode-block"
+      ]
+    },
+    {
+      "id": "partial",
+      "name": "尾块片段",
+      "entry": "ui/app.js",
+      "steps": [
+        "选取输出末尾两帧",
+        "仅访问一个短尾块"
+      ],
+      "success": "仅访问一个短尾块",
+      "failure": "末尾之后不计入输出",
+      "verification": "npm run demo -- partial",
+      "module_ids": [
+        "open-blocks",
+        "seek",
+        "decode",
+        "block-layout"
+      ]
+    },
+    {
+      "id": "corrupt",
+      "name": "内容校验和截断",
+      "entry": "ui/app.js",
+      "steps": [
+        "导入损坏的编码容器",
+        "定位到坏块或长度错误"
+      ],
+      "success": "定位到坏块或长度错误",
+      "failure": "损坏输入不会替代原会话",
+      "verification": "npm run demo -- corrupt",
+      "module_ids": [
+        "block-checksum",
+        "read-block",
+        "open-blocks",
+        "session"
+      ]
+    },
+    {
+      "id": "quality",
+      "name": "重构误差",
+      "entry": "ui/app.js",
+      "steps": [
+        "选择同一区间比较原声和解码",
+        "计算 RMS 与峰值误差"
+      ],
+      "success": "计算 RMS 与峰值误差",
+      "failure": "指标只比较同帧窗",
+      "verification": "npm run demo -- quality",
+      "module_ids": [
+        "seek",
+        "decode",
+        "quality",
+        "session"
+      ]
+    },
+    {
+      "id": "external",
+      "name": "外部容器无参考",
+      "entry": "ui/app.js",
+      "steps": [
+        "打开已经编码的容器",
+        "可直接读取和试听任意合法窗口"
+      ],
+      "success": "可直接读取和试听任意合法窗口",
+      "failure": "无参考时不显示误差",
+      "verification": "npm run demo -- external",
+      "module_ids": [
+        "file-header",
+        "open-blocks",
+        "decode",
+        "session"
+      ]
+    },
+    {
+      "id": "export",
+      "name": "导出片段",
+      "entry": "ui/app.js",
+      "steps": [
+        "选择窗口后下载解码 WAV",
+        "WAV 只含被选中的样本范围"
+      ],
+      "success": "WAV 只含被选中的样本范围",
+      "failure": "空范围不生成导出",
+      "verification": "npm run demo -- export",
+      "module_ids": [
+        "frame-range",
+        "seek",
+        "decode",
+        "wave-write"
+      ]
+    }
+  ],
+  "modules": [
+    {
+      "id": "bit-budget",
+      "path": "domain/bit-budget.js"
+    },
+    {
+      "id": "block-checksum",
+      "path": "domain/block-checksum.js"
+    },
+    {
+      "id": "block-layout",
+      "path": "domain/block-layout.js"
+    },
+    {
+      "id": "decode-block",
+      "path": "domain/decode-block.js"
+    },
+    {
+      "id": "decode",
+      "path": "domain/decode.js"
+    },
+    {
+      "id": "demo-source",
+      "path": "domain/demo-source.js"
+    },
+    {
+      "id": "encode-block",
+      "path": "domain/encode-block.js"
+    },
+    {
+      "id": "encode",
+      "path": "domain/encode.js"
+    },
+    {
+      "id": "envelope",
+      "path": "domain/envelope.js"
+    },
+    {
+      "id": "file-header",
+      "path": "domain/file-header.js"
+    },
+    {
+      "id": "initial-seed",
+      "path": "domain/initial-seed.js"
+    },
+    {
+      "id": "mono-source",
+      "path": "domain/mono-source.js"
+    },
+    {
+      "id": "nibble",
+      "path": "domain/nibble.js"
+    },
+    {
+      "id": "open-blocks",
+      "path": "domain/open-blocks.js"
+    },
+    {
+      "id": "pcm-scale",
+      "path": "domain/pcm-scale.js"
+    },
+    {
+      "id": "predictor",
+      "path": "domain/predictor.js"
+    },
+    {
+      "id": "quality",
+      "path": "domain/quality.js"
+    },
+    {
+      "id": "quantizer",
+      "path": "domain/quantizer.js"
+    },
+    {
+      "id": "read-block",
+      "path": "domain/read-block.js"
+    },
+    {
+      "id": "riff",
+      "path": "domain/riff.js"
+    },
+    {
+      "id": "seek",
+      "path": "domain/seek.js"
+    },
+    {
+      "id": "session",
+      "path": "domain/session.js"
+    },
+    {
+      "id": "step-law",
+      "path": "domain/step-law.js"
+    },
+    {
+      "id": "wave-format",
+      "path": "domain/wave-format.js"
+    },
+    {
+      "id": "wave-read",
+      "path": "domain/wave-read.js"
+    },
+    {
+      "id": "wave-write",
+      "path": "domain/wave-write.js"
+    },
+    {
+      "id": "app",
+      "path": "ui/app.js"
+    },
+    {
+      "id": "codec-files",
+      "path": "ui/codec-files.js"
+    },
+    {
+      "id": "codec-plot",
+      "path": "ui/codec-plot.js"
+    },
+    {
+      "id": "codec-summary",
+      "path": "ui/codec-summary.js"
+    },
+    {
+      "id": "dom",
+      "path": "ui/dom.js"
+    },
+    {
+      "id": "download",
+      "path": "ui/download.js"
+    },
+    {
+      "id": "frame-range",
+      "path": "ui/frame-range.js"
+    },
+    {
+      "id": "notice",
+      "path": "ui/notice.js"
+    },
+    {
+      "id": "player",
+      "path": "ui/player.js"
+    },
+    {
+      "id": "read-audio-file",
+      "path": "ui/read-audio-file.js"
+    },
+    {
+      "id": "waveform",
+      "path": "ui/waveform.js"
+    }
+  ],
+  "complexity": {
+    "mechanisms": [
+      "导入单声道",
+      "自适应差分编码",
+      "独立音块索引",
+      "跨块范围试听",
+      "首帧独立恢复",
+      "尾块片段",
+      "内容校验和截断",
+      "重构误差",
+      "外部容器无参考",
+      "导出片段"
+    ]
+  }
+}

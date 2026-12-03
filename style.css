@@ -1,0 +1,32 @@
+* { box-sizing: border-box; }
+:root { color-scheme: dark; --paper: #151c27; --base: #0d111a; --text: #eef1f6; --line: #354453; --accent: #91e5ce; }
+body { margin: 0; background: var(--base); color: var(--text); font: 15px/1.5 system-ui, sans-serif; }
+main { max-width: 1180px; padding: clamp(14px, 4vw, 48px); margin: auto; }
+header { border-bottom: 1px solid var(--line); margin-bottom: 1.25rem; }
+h1 { font-size: clamp(2rem, 5vw, 3.4rem); margin: 0; letter-spacing: -.04em; }
+h2 { font-size: 1.1rem; margin-top: 0; }
+p { margin: .5rem 0 1rem; }
+button, select, input { font: inherit; color: inherit; }
+button, select, input[type=number] { background: var(--base); border: 1px solid var(--line); border-radius: .35rem; padding: .45rem .65rem; }
+button { cursor: pointer; }
+button:hover:not(:disabled), button[aria-current=true] { border-color: var(--accent); color: var(--accent); }
+button:disabled { opacity: .55; cursor: default; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+label { display: inline-flex; align-items: center; gap: .5rem; }
+canvas { display: block; width: 100%; height: auto; background: var(--base); }
+section, aside { min-width: 0; }
+.panel { background: var(--paper); border: 1px solid var(--line); border-radius: .6rem; padding: 1rem; }
+.controls { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; margin-bottom: .8rem; }
+#notice { min-height: 1.4rem; color: var(--accent); }
+#notice[data-failed=true] { color: #ff9f97; }
+pre { white-space: pre-wrap; overflow-wrap: anywhere; margin: .65rem 0; }
+table { width: 100%; border-collapse: collapse; text-align: left; }
+th, td { padding: .4rem; border-bottom: 1px solid var(--line); }
+:root { --base:#1d1720;--paper:#2c2531;--line:#624b64;--accent:#fac396; }
+.workspace { display:grid;grid-template-columns: .8fr 1.2fr;gap:1.1rem; }
+.workspace aside { align-self:start; }
+.comparison canvas { margin-bottom:.45rem; }
+.comparison h2 { margin:.7rem 0 .4rem; }
+.files { margin-top:1rem; }
+input[type=number] { width:9ch; }
+@media(max-width:760px) { .workspace { grid-template-columns:1fr; } }
