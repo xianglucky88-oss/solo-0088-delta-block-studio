@@ -47,6 +47,18 @@
     {
       "workflow_id": "export",
       "command": "npm run demo -- export"
+    },
+    {
+      "workflow_id": "stream",
+      "command": "npm run demo -- stream"
+    },
+    {
+      "workflow_id": "resume",
+      "command": "npm run demo -- resume"
+    },
+    {
+      "workflow_id": "deliver",
+      "command": "npm run demo -- deliver"
     }
   ]
 }

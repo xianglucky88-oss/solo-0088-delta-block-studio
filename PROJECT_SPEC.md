@@ -24,6 +24,9 @@
 | 重构误差 | 选择同一区间比较原声和解码 | 计算 RMS 与峰值误差 | 指标只比较同帧窗 | `npm run demo -- quality` |
 | 外部容器无参考 | 打开已经编码的容器 | 可直接读取和试听任意合法窗口 | 无参考时不显示误差 | `npm run demo -- external` |
 | 导出片段 | 选择窗口后下载解码 WAV | WAV 只含被选中的样本范围 | 空范围不生成导出 | `npm run demo -- export` |
+| 流式写块 | 未知总时长前分批送入 PCM | 完整块随录随确认写入暂存件，内存不随时长增长 | 半样帧或半截块不提前封成短块 | `npm run demo -- stream` |
+| 断点续录 | 在半样帧与半音块处退出后重开暂存件 | 确认块保留，从确认的 PCM 字节接着送 | 未确认尾巴截除，暂存件不被播放器误认 | `npm run demo -- resume` |
+| 完结交付 | 明确结束且末样帧完整后封总帧数与最后短块 | 成品与一次编码逐字节一致，重复完成只交付一份 | 完结途中退出不留可误认的半成品 | `npm run demo -- deliver` |
 
 ## 源码职责
 
@@ -41,6 +44,9 @@
 | 重构误差 | `domain/seek.js`、`domain/decode.js`、`domain/quality.js`、`domain/session.js` |
 | 外部容器无参考 | `domain/file-header.js`、`domain/open-blocks.js`、`domain/decode.js`、`domain/session.js` |
 | 导出片段 | `ui/frame-range.js`、`domain/seek.js`、`domain/decode.js`、`domain/wave-write.js` |
+| 流式写块 | `domain/recorder.js`、`domain/journal-header.js`、`domain/encode-block.js`、`domain/block-layout.js` |
+| 断点续录 | `domain/recover.js`、`domain/recorder.js`、`domain/journal-header.js`、`tools/file-store.js` |
+| 完结交付 | `domain/recover.js`、`domain/recorder.js`、`domain/file-header.js`、`domain/open-blocks.js` |
 
 ## 验证范围
 

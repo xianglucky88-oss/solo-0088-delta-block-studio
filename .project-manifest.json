@@ -181,6 +181,62 @@
         "decode",
         "wave-write"
       ]
+    },
+    {
+      "id": "stream",
+      "name": "流式写块",
+      "entry": "tools/demo.js",
+      "steps": [
+        "未知总时长前分批送入 PCM",
+        "按选定块长确认完整块并写入暂存件"
+      ],
+      "success": "完整块随录随确认，内存占用不随已录时长增长",
+      "failure": "半样帧或半截块不提前封成短块",
+      "verification": "npm run demo -- stream",
+      "module_ids": [
+        "recorder",
+        "journal-header",
+        "encode-block",
+        "block-layout",
+        "file-header"
+      ]
+    },
+    {
+      "id": "resume",
+      "name": "断点续录",
+      "entry": "tools/demo.js",
+      "steps": [
+        "在半样帧与半音块处退出后重开暂存件",
+        "从确认的 PCM 字节位置继续送入"
+      ],
+      "success": "确认块保留，未确认尾巴截除且不重复进成品",
+      "failure": "暂存件不会被现有播放器当作完整录音",
+      "verification": "npm run demo -- resume",
+      "module_ids": [
+        "recover",
+        "recorder",
+        "journal-header",
+        "block-layout"
+      ]
+    },
+    {
+      "id": "deliver",
+      "name": "完结交付",
+      "entry": "tools/demo.js",
+      "steps": [
+        "收到明确结束且末样帧完整后封总帧数与最后短块",
+        "完结途中退出后重开再交付"
+      ],
+      "success": "成品与一次编码逐字节一致，重复完成只交付一份",
+      "failure": "半途退出不留可误认作完整录音的半成品",
+      "verification": "npm run demo -- deliver",
+      "module_ids": [
+        "recover",
+        "recorder",
+        "journal-header",
+        "file-header",
+        "open-blocks"
+      ]
     }
   ],
   "modules": [
@@ -229,6 +285,10 @@
       "path": "domain/initial-seed.js"
     },
     {
+      "id": "journal-header",
+      "path": "domain/journal-header.js"
+    },
+    {
       "id": "mono-source",
       "path": "domain/mono-source.js"
     },
@@ -259,6 +319,14 @@
     {
       "id": "read-block",
       "path": "domain/read-block.js"
+    },
+    {
+      "id": "recorder",
+      "path": "domain/recorder.js"
+    },
+    {
+      "id": "recover",
+      "path": "domain/recover.js"
     },
     {
       "id": "riff",
@@ -344,7 +412,10 @@
       "内容校验和截断",
       "重构误差",
       "外部容器无参考",
-      "导出片段"
+      "导出片段",
+      "流式写块",
+      "断点续录",
+      "完结交付"
     ]
   }
 }

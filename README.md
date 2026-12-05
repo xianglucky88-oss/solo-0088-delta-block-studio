@@ -19,4 +19,4 @@ npm start
 
 ## 验证
 
-`npm run demo` 运行内置素材的十项业务演示并打印结果。`npm run demo -- wav` 只执行一项。专用测试套件留待后续开发。更多业务规则见 [PROJECT_SPEC.md](PROJECT_SPEC.md)。
+`npm run demo` 运行内置素材的十三项业务演示并打印结果。`npm run demo -- wav` 只执行一项。专用测试套件留待后续开发。更多业务规则见 [PROJECT_SPEC.md](PROJECT_SPEC.md)。

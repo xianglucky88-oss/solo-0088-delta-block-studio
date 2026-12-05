@@ -2,7 +2,7 @@ import { validRate } from './wave-format.js';
 import { blockLengths } from './block-layout.js';
 
 export const headerBytes=16;
-const magic=0x44414231;
+export const magic=0x44414231;
 
 export function validMeta(rate, frames, blockFrames) {
   if (!validRate(rate) || !Number.isInteger(frames) || frames<1 || frames>15*rate || !blockLengths.includes(blockFrames)) throw new Error('音块头中的采样率、帧数或块长越界。');
