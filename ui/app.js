@@ -9,6 +9,7 @@ import { rangeInputs } from './frame-range.js';
 import { summary } from './codec-summary.js';
 import { attachExports } from './codec-files.js';
 import { compareWaves } from './codec-plot.js';
+import { attachStitchPanel } from './stitch-panel.js';
 
 const player=audioPlayer(byId('audio'));
 let session,result,name;
@@ -43,4 +44,5 @@ byId('seek').onclick=()=>reportFailure(() => { result=audition(session,...rangeI
 byId('hear-original').onclick=()=>reportFailure(()=>player.play(result.original,session.file.rate));
 byId('hear-decoded').onclick=()=>reportFailure(()=>player.play(result.samples,session.file.rate));
 attachExports(()=>({ result,session }));
+attachStitchPanel({ onDeliverable:(next,label)=>open(next,label) });
 open(fromSource(demoSource(),blockFrames()),'合成试听带');

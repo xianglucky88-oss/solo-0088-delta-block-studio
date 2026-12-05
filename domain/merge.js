@@ -1,0 +1,22 @@
+// 剪接能力的合并命名入口，实现统一在 ./stitch.js。
+export {
+  stitch,
+  stitchPieces,
+  stitchBlocks,
+  joinStitch,
+  merge,
+  mergePieces,
+  buildStitch,
+  planStitch,
+  planMerge,
+  renderStitch,
+  renderMerge,
+  normalizePiece,
+  normalizePieces,
+  StitchEditor,
+  createStitchEditor,
+  createStitchSession,
+  createStitch,
+  createMergeEditor,
+  createMergeSession,
+} from './stitch.js';

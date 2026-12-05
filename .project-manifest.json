@@ -181,6 +181,30 @@
         "decode",
         "wave-write"
       ]
+    },
+    {
+      "id": "stitch",
+      "name": "多块剪接成品",
+      "entry": "ui/app.js",
+      "steps": [
+        "加入多个同采样率 DAB 音块文件并为每段选择样帧区间",
+        "完整旧音块原样复制编码负载，仅切断边块重新编码",
+        "生成从帧 0 连续计数的剪接 DAB，剪接点前后定位与从头播放一致",
+        "重开交付件仍可按成品帧轴试听，采样率不符或区间非法时保留当前成品"
+      ],
+      "success": "整砖负载与波形逐字节逐样值保留，任意定位等于线性切片，重开可用",
+      "failure": "采样率不一致或源区间无效时本次剪接不生效，已有剪接结果保持可用",
+      "verification": "npm run demo -- stitch",
+      "module_ids": [
+        "stitch",
+        "stitch-index",
+        "seek",
+        "open-blocks",
+        "file-header",
+        "decode-block",
+        "encode-block",
+        "stitch-panel"
+      ]
     }
   ],
   "modules": [
@@ -273,6 +297,22 @@
       "path": "domain/session.js"
     },
     {
+      "id": "stitch",
+      "path": "domain/stitch.js"
+    },
+    {
+      "id": "stitch-index",
+      "path": "domain/stitch-index.js"
+    },
+    {
+      "id": "stitch-session",
+      "path": "domain/stitch-session.js"
+    },
+    {
+      "id": "merge",
+      "path": "domain/merge.js"
+    },
+    {
       "id": "step-law",
       "path": "domain/step-law.js"
     },
@@ -291,6 +331,10 @@
     {
       "id": "app",
       "path": "ui/app.js"
+    },
+    {
+      "id": "stitch-panel",
+      "path": "ui/stitch-panel.js"
     },
     {
       "id": "codec-files",
@@ -344,7 +388,8 @@
       "内容校验和截断",
       "重构误差",
       "外部容器无参考",
-      "导出片段"
+      "导出片段",
+      "多块剪接成品"
     ]
   }
 }

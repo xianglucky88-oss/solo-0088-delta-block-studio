@@ -30,3 +30,21 @@ th, td { padding: .4rem; border-bottom: 1px solid var(--line); }
 .files { margin-top:1rem; }
 input[type=number] { width:9ch; }
 @media(max-width:760px) { .workspace { grid-template-columns:1fr; } }
+.stitch-panel { margin-top:1.1rem; }
+.stitch-panel p { max-width: 92ch; }
+.stitch-status { color: var(--accent); }
+.stitch-status[data-failed=true] { color: #ff9f97; }
+.stitch-list { overflow-x: auto; }
+.stitch-table { font-size: .92rem; }
+.stitch-table th { white-space: nowrap; color: #b9c6d4; font-weight: 600; }
+.stitch-table td { vertical-align: middle; }
+.stitch-table input[type=number] { width: 8.5ch; }
+.row-index { width: 2.5rem; color: var(--accent); }
+.row-name { max-width: 22ch; overflow-wrap: anywhere; }
+.row-meta { white-space: nowrap; color: #aebccb; font-size: .86rem; }
+.row-remove { padding: .3rem .55rem; }
+.stitch-empty { color: #93a3b3; margin: .4rem 0; }
+.cut-row { display: flex; flex-wrap: wrap; align-items: center; gap: .55rem; margin-top: .8rem; }
+.cut-label { color: #b9c6d4; }
+.cut-btn { font-size: .88rem; padding: .35rem .6rem; }
+.file-pick input[type=file] { max-width: 100%; }

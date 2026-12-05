@@ -10,6 +10,8 @@
 
 每块携带独立预测种子、步长索引和校验。码流使用自适应四位差分，尾块保留实际样本数。读取窗口仅解码相交块；已编码文件无参考时仍可试听，误差指标需要同区间原始样本。
 
+多块剪接把数个同采样率 `.dab` 文件的有序半开区间 `[begin,end)` 接成从帧 0 连续计数的成品轴，切点允许落在块中间。区间内被完整覆盖的旧音块整块逐字节复制（种子、步长、四位差分负载与校验全部原样保留，解码波形随之逐样值不变）；只有区间边界切断的边块先从旧块独立解码所选帧，再以自带种子重新编码。剪接交付件在文件头偏移 14 的标志位置索引标志（`0x0001`），并于 16 字节头后写入显式块索引表（每块的成品起点、帧数、字节偏移与字节数），使任意连续块布局都能被 `openBlocks`/`seekBlocks`/`decode` 正确定位；标志为 0 的传统容器仍按头中的块长均匀分块。剪接提交具有事务性：规划、渲染与重开自检全部成功后才替换当前成品，误选不同采样率或遇到无效源区间时抛出明确错误，上一份剪接结果保持可用、可试听、可导出。
+
 ## 业务流程
 
 | 流程 | 操作 | 可观察结果 | 边界 | 本地演示 |
@@ -24,6 +26,7 @@
 | 重构误差 | 选择同一区间比较原声和解码 | 计算 RMS 与峰值误差 | 指标只比较同帧窗 | `npm run demo -- quality` |
 | 外部容器无参考 | 打开已经编码的容器 | 可直接读取和试听任意合法窗口 | 无参考时不显示误差 | `npm run demo -- external` |
 | 导出片段 | 选择窗口后下载解码 WAV | WAV 只含被选中的样本范围 | 空范围不生成导出 | `npm run demo -- export` |
+| 多块剪接 | 加入数个同采样率 `.dab` 音块并为每个文件选样帧区间（切点可在块中间） | 完整保留的旧音块逐字节复制编码负载且解码波形不变；成品帧轴从 0 连续，剪接点前后定位与从头播放同段一致；重开交付件同样成立 | 异采样率或非法源区间被拒绝时，当前已有剪接结果仍可用 | `npm run demo -- stitch` |
 
 ## 源码职责
 
@@ -41,6 +44,7 @@
 | 重构误差 | `domain/seek.js`、`domain/decode.js`、`domain/quality.js`、`domain/session.js` |
 | 外部容器无参考 | `domain/file-header.js`、`domain/open-blocks.js`、`domain/decode.js`、`domain/session.js` |
 | 导出片段 | `ui/frame-range.js`、`domain/seek.js`、`domain/decode.js`、`domain/wave-write.js` |
+| 多块剪接成品 | `ui/stitch-panel.js`、`domain/stitch.js`、`domain/stitch-index.js`、`domain/seek.js`、`domain/open-blocks.js`、`domain/file-header.js`、`domain/decode-block.js`、`domain/encode-block.js` |
 
 ## 验证范围
 
