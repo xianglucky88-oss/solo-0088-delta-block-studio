@@ -47,6 +47,14 @@
     {
       "workflow_id": "export",
       "command": "npm run demo -- export"
+    },
+    {
+      "workflow_id": "budget",
+      "command": "npm run demo -- budget"
+    },
+    {
+      "workflow_id": "test",
+      "command": "npm test"
     }
   ]
 }

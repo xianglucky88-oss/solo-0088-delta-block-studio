@@ -7,6 +7,7 @@ import { decode } from '../domain/decode.js';
 import { bitBudget } from '../domain/bit-budget.js';
 import { writeWave } from '../domain/wave-write.js';
 import { monoSource } from '../domain/mono-source.js';
+import { runBudgetChecks } from './budget-scenarios.js';
 
 const source=demoSource(), session=fromSource(source,256), file=session.file;
 const cases={
@@ -20,6 +21,7 @@ const cases={
   quality() { const result=audition(session,3000,16000); assert(result.quality.rms<.03); assert(result.quality.peak>0); return result.quality; },
   external() { const imported=openSession(file.buffer); assert.equal(audition(imported,0,100).quality,null); return imported.file.frames; },
   export() { const take=audition(session,3001,7400); const wav=monoSource(writeWave(file.rate,[take.samples])); assert.deepEqual(wav.samples,take.samples); assert.throws(()=>decode(file,20,20)); return wav.samples.length; },
+  budget() { return runBudgetChecks(); },
 };
 const id=process.argv[2];
 if (id && !(id in cases)) throw new Error('未知演示场景。');

@@ -181,12 +181,65 @@
         "decode",
         "wave-write"
       ]
+    },
+    {
+      "id": "budget",
+      "name": "字节预算与瞬态精度优化",
+      "entry": "ui/app.js",
+      "steps": [
+        "限定成品总字节并为各瞬态区限定最大样值误差",
+        "逐块选择不同编码精度并最小化全曲实际解码平方误差",
+        "末块不满时把唯一可负担的精度提升给 SSE 收益最大的块",
+        "瞬态跨块界时两侧样值均达标，任意窗口试听与全文件解码一致",
+        "不可达或超预算时分类失败并保留上一份有效交付件",
+        "旧 DAB1 固定精度音块仍可读"
+      ],
+      "success": "双限制满足且精度组合为全曲 SSE 最优，五项核对通过",
+      "failure": "区分 transient-unreachable 与 budget-exceeded，保留上一份交付件",
+      "verification": "npm run demo -- budget",
+      "module_ids": [
+        "precision",
+        "block-codec",
+        "optimizer",
+        "markers",
+        "plan-encode",
+        "delivery",
+        "budget-panel"
+      ]
     }
   ],
   "modules": [
     {
       "id": "bit-budget",
       "path": "domain/bit-budget.js"
+    },
+    {
+      "id": "precision",
+      "path": "domain/precision.js"
+    },
+    {
+      "id": "block-codec",
+      "path": "domain/block-codec.js"
+    },
+    {
+      "id": "markers",
+      "path": "domain/markers.js"
+    },
+    {
+      "id": "optimizer",
+      "path": "domain/optimizer.js"
+    },
+    {
+      "id": "plan-encode",
+      "path": "domain/plan-encode.js"
+    },
+    {
+      "id": "delivery",
+      "path": "domain/delivery.js"
+    },
+    {
+      "id": "transient-detect",
+      "path": "domain/transient-detect.js"
     },
     {
       "id": "block-checksum",
@@ -291,6 +344,10 @@
     {
       "id": "app",
       "path": "ui/app.js"
+    },
+    {
+      "id": "budget-panel",
+      "path": "ui/budget-panel.js"
     },
     {
       "id": "codec-files",

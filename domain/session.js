@@ -9,8 +9,8 @@ export function openSession(buffer, source=null) {
   return { source, file };
 }
 
-export function fromSource(source,blockFrames) {
-  return openSession(encode(source,blockFrames),source);
+export function fromSource(source,blockFrames,encodeOptions) {
+  return openSession(encode(source,blockFrames,encodeOptions),source);
 }
 
 export function audition(session,begin,end) {

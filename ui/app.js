@@ -9,6 +9,7 @@ import { rangeInputs } from './frame-range.js';
 import { summary } from './codec-summary.js';
 import { attachExports } from './codec-files.js';
 import { compareWaves } from './codec-plot.js';
+import { attachBudgetPanel } from './budget-panel.js';
 
 const player=audioPlayer(byId('audio'));
 let session,result,name;
@@ -28,6 +29,8 @@ function open(next,label) {
   name=label;
   rangeInputs(session.file);
   byId('block').value=session.file.blockFrames;
+  const cap=byId('cap-bytes');
+  if (cap && !cap.value) cap.value=session.file.buffer.byteLength;
   result=samples;
   show();
 }
@@ -43,4 +46,5 @@ byId('seek').onclick=()=>reportFailure(() => { result=audition(session,...rangeI
 byId('hear-original').onclick=()=>reportFailure(()=>player.play(result.original,session.file.rate));
 byId('hear-decoded').onclick=()=>reportFailure(()=>player.play(result.samples,session.file.rate));
 attachExports(()=>({ result,session }));
+attachBudgetPanel({ getSession:()=>session, getBlockFrames:blockFrames, applySession:open });
 open(fromSource(demoSource(),blockFrames()),'合成试听带');
