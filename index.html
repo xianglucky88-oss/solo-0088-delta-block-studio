@@ -1,5 +1,57 @@
-<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>差分音块台</title><link rel="stylesheet" href="style.css"><main>
-<header><h1>差分音块台</h1><p>编码可独立解码的音块，从指定样帧重构片段，量测重构误差。</p></header>
-<div class="workspace"><aside class="panel"><h2>压缩源</h2><div class="controls"><label>WAV 或 DAB <input id="file" type="file" accept=".wav,.dab"></label><button id="demo">合成试听带</button></div><div class="controls"><label>每块帧数 <select id="block"><option>64</option><option>128</option><option selected>256</option><option>512</option><option>1024</option></select></label><button id="recode">重新编码</button></div><p id="budget"></p><h2>试听区间</h2><div class="controls"><label>起始帧 <input id="first" type="number" min="0"></label><label>结束帧（不含） <input id="after" type="number" min="1"></label><button id="seek">读取区间</button></div><p id="decoded"></p><p id="notice" role="status"></p></aside>
-<section class="panel comparison"><div id="original-panel"><h2>原声</h2><canvas id="original-wave" width="550" height="98"></canvas><button id="hear-original">试听原声片段</button></div><div><h2>重构波形</h2><canvas id="decoded-wave" width="550" height="98"></canvas><button id="hear-decoded">试听重构片段</button></div><p id="quality"></p><audio id="audio" controls></audio></section></div>
-<div class="controls files"><button id="export-blocks">下载 DAB 文件</button><button id="export-wav">下载所选区间 WAV</button></div></main><script type="module" src="ui/app.js"></script></html>
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>差分音块台</title>
+<link rel="stylesheet" href="style.css">
+<main>
+<header><h1>差分音块台</h1><p>编码可独立解码的音块，从指定样帧解码与原始试听比较，量测重构误差，并诊断音块接头的预测器重启咔声。</p></header>
+<div class="workspace">
+  <aside class="panel">
+    <h2>压缩源</h2>
+    <div class="controls"><label>WAV 或 DAB <input id="file" type="file" accept=".wav,.dab"></label><button id="demo">合成试听带</button></div>
+    <div class="controls"><label>每块帧数 <select id="block"><option>64</option><option>128</option><option selected>256</option><option>512</option><option>1024</option></select></label><button id="recode">重新编码</button></div>
+    <p id="budget"></p>
+    <h2>试听区间</h2>
+    <div class="controls"><label>起始帧 <input id="first" type="number" min="0"></label><label>结束帧（不含） <input id="after" type="number" min="1"></label><button id="seek">读取区间</button></div>
+    <p id="decoded"></p>
+    <p id="notice" role="status"></p>
+  </aside>
+  <section class="panel comparison">
+    <div id="original-panel"><h2>原声</h2><canvas id="original-wave" width="550" height="98"></canvas><button id="hear-original">试听原声片段</button></div>
+    <div><h2>重构波形</h2><canvas id="decoded-wave" width="550" height="98"></canvas><button id="hear-decoded">试听重构片段</button></div>
+    <p id="quality"></p>
+    <audio id="audio" controls></audio>
+  </section>
+</div>
+
+<section class="panel diagnosis" id="click-panel" aria-labelledby="click-title">
+  <h2 id="click-title">接头咔声诊断 <span class="panel-sub">差分预测重启归因 · 三轨同源对照</span></h2>
+  <div class="controls">
+    <label>最小可报告变化量（16 位 PCM 样值） <input id="click-threshold" type="number" min="1" max="65535" step="1" value="500" inputmode="numeric"></label>
+    <label>为当前压缩件配对原声 WAV <input id="click-pair-file" type="file" accept=".wav"></label>
+    <button id="click-fixture" type="button">载入 193 帧核对素材（块长 64）</button>
+  </div>
+  <div class="controls track-buttons">
+    <button id="click-play-comp" type="button">试听实际压缩（当前选区）</button>
+    <button id="click-play-original" type="button">试听原声（当前选区）</button>
+    <button id="click-play-control" type="button">试听同源连续对照（当前选区）</button>
+  </div>
+  <p id="click-status" class="click-status" role="status" aria-live="polite"></p>
+  <div class="strip-wrap">
+    <canvas id="click-strip" width="1000" height="150" tabindex="0" role="img" aria-label="整段样帧总览与选区：按住拖动框选，单击只选一个样帧；竖线是压缩块界，菱形是诊断标记"></canvas>
+    <p class="hint">在总览条上按住拖动即可框选样帧选区，单击只框进一个样帧。<span class="marker-key"><i class="mk mk-restart"></i>归因块界重启</span><span class="marker-key"><i class="mk mk-source"></i>原声自身突变（排除）</span><span class="marker-key"><i class="mk mk-boundary"></i>压缩块界</span></p>
+  </div>
+  <div class="table-wrap">
+    <table id="click-table">
+      <thead><tr><th>相邻样帧对（从零计数）</th><th>块界位置</th><th>压缩 Δ（左→右）</th><th>原声 Δ</th><th>连续对照 Δ</th><th>判断与证据</th><th>同段试听</th></tr></thead>
+      <tbody id="click-rows"></tbody>
+    </table>
+  </div>
+  <p class="hint">三条试听轨使用同一段绝对原始样帧位置：实际压缩是当前压缩结果的整段解码；原声是导入的单声道 PCM；同源对照用同一原声与同一套四位自适应差分，仅让预测器状态跨音块接头连续传递、不重新起步（内存生成，可重复核对，不更改下载或当前的 DAB 成品）。选区只切片三者都有的真实样值，不补填充、不从选区起点重新编码。</p>
+</section>
+
+<div class="controls files"><button id="export-blocks">下载 DAB 文件</button><button id="export-wav">下载所选区间 WAV</button></div>
+</main>
+<script type="module" src="ui/app.js"></script>
+</html>
