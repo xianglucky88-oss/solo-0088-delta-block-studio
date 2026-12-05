@@ -47,6 +47,22 @@
     {
       "workflow_id": "export",
       "command": "npm run demo -- export"
+    },
+    {
+      "workflow_id": "rescue",
+      "command": "npm run demo -- rescue"
+    },
+    {
+      "workflow_id": "rescue-length",
+      "command": "npm run demo -- rescue-length"
+    },
+    {
+      "workflow_id": "rescue-truncate",
+      "command": "npm run demo -- rescue-truncate"
+    },
+    {
+      "workflow_id": "rescue-healthy",
+      "command": "npm run demo -- rescue-healthy"
     }
   ]
 }

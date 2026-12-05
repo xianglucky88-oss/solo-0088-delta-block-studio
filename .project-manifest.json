@@ -129,6 +129,79 @@
       ]
     },
     {
+      "id": "rescue",
+      "name": "抢救模式·确认坏块等长补齐",
+      "entry": "ui/app.js",
+      "steps": [
+        "勾选抢救模式打开中段坏块 DAB",
+        "好块保留原样帧位置，确认坏块按等长静音补齐"
+      ],
+      "success": "时间轴除确认坏块外与全量解码一致，坏块范围逐帧标记为补静音",
+      "failure": "默认严格打开仍以校验错误拒绝坏文件",
+      "verification": "npm run demo -- rescue",
+      "module_ids": [
+        "rescue",
+        "rescue-sample",
+        "read-block",
+        "decode-block",
+        "rescue-panel",
+        "frame-range",
+        "codec-files"
+      ]
+    },
+    {
+      "id": "rescue-length",
+      "name": "抢救模式·长度错位只交付片段",
+      "entry": "ui/app.js",
+      "steps": [
+        "打开中段字节缺损的长度损坏容器",
+        "重同步恢复后段为位置未证明的独立片段"
+      ],
+      "success": "规范位好块在原帧位，不确定范围被报告，后段片段样值正确但 start 为 null",
+      "failure": "不得把后段平移塞进主时间轴",
+      "verification": "npm run demo -- rescue-length",
+      "module_ids": [
+        "rescue",
+        "rescue-sample",
+        "rescue-panel",
+        "wave-write"
+      ]
+    },
+    {
+      "id": "rescue-truncate",
+      "name": "抢救模式·末尾截断",
+      "entry": "ui/app.js",
+      "steps": [
+        "打开末尾截短的容器",
+        "已验证前缀保留，尾段列为不确定范围"
+      ],
+      "success": "前缀样值与原始解码切片一致，不确定范围覆盖尾块声明区间",
+      "failure": "截断块不伪造补齐",
+      "verification": "npm run demo -- rescue-truncate",
+      "module_ids": [
+        "rescue",
+        "rescue-sample",
+        "open-blocks"
+      ]
+    },
+    {
+      "id": "rescue-healthy",
+      "name": "抢救扫描兼容完好旧录音",
+      "entry": "ui/app.js",
+      "steps": [
+        "对完好 DAB 执行抢救扫描",
+        "时间轴与严格全量解码逐样值一致"
+      ],
+      "success": "无补齐、无不确定、无游离片段",
+      "failure": "正常旧录音与默认严格路径照常打开",
+      "verification": "npm run demo -- rescue-healthy",
+      "module_ids": [
+        "rescue",
+        "decode",
+        "open-blocks"
+      ]
+    },
+    {
       "id": "quality",
       "name": "重构误差",
       "entry": "ui/app.js",
@@ -261,6 +334,14 @@
       "path": "domain/read-block.js"
     },
     {
+      "id": "rescue",
+      "path": "domain/rescue.js"
+    },
+    {
+      "id": "rescue-sample",
+      "path": "domain/rescue-sample.js"
+    },
+    {
       "id": "riff",
       "path": "domain/riff.js"
     },
@@ -319,6 +400,10 @@
     {
       "id": "notice",
       "path": "ui/notice.js"
+    },
+    {
+      "id": "rescue-panel",
+      "path": "ui/rescue-panel.js"
     },
     {
       "id": "player",

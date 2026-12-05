@@ -30,3 +30,26 @@ th, td { padding: .4rem; border-bottom: 1px solid var(--line); }
 .files { margin-top:1rem; }
 input[type=number] { width:9ch; }
 @media(max-width:760px) { .workspace { grid-template-columns:1fr; } }
+
+/* 抢救模式 */
+.rescue-toggle { gap:.4rem; font-size:.92rem; white-space:nowrap; }
+.rescue-toggle input { width:auto; accent-color:var(--accent); }
+.rescue-demo-row { gap:.5rem; }
+.rescue-demo-row .hint { font-size:.8rem; color:#9fb0c2; flex:1 1 260px; }
+.rescue-report { margin:.2rem 0 1rem; padding:.8rem .9rem; border:1px solid var(--line); border-radius:.55rem; background:var(--base); }
+.rescue-report h2 { font-size:1rem; margin:0 0 .5rem; }
+.rescue-report h3 { font-size:.95rem; margin:.7rem 0 .35rem; }
+.rescue-badge { display:inline-block; padding:.18rem .65rem; border-radius:999px; font-size:.82rem; border:1px solid var(--line); margin-bottom:.55rem; }
+.rescue-badge.badge-bad { color:#ffd28a; border-color:#b07a3c; }
+.rescue-badge.badge-length { color:#d9c2ff; border-color:#7a5fb0; }
+.rescue-badge.badge-ok { color:var(--accent); border-color:var(--accent); }
+.rescue-meta, .rescue-stats { font-size:.85rem; color:#b9c6d4; margin:.25rem 0; }
+.rescue-list { margin:.35rem 0; padding-left:1.15rem; font-size:.85rem; }
+.rescue-list li { margin:.28rem 0; }
+.rescue-list.mark-fill .mark-fill, .mark-fill { color:#ffb4ab; }
+.rescue-list.mark-uncertain .mark-uncertain, .mark-uncertain { color:#d9c2ff; }
+.fragment { border:1px dashed var(--line); border-radius:.45rem; padding:.55rem .7rem; margin:.5rem 0; }
+.fragment-desc { font-size:.84rem; color:#c7d2df; margin:.1rem 0 .5rem; }
+.fragment button { margin-right:.5rem; font-size:.88rem; }
+.rescue-marks-line { font-size:.88rem; color:var(--accent); margin:.5rem 0 .3rem; }
+.rescue-legend { font-size:.78rem; color:#93a3b5; margin:.3rem 0 0; }
