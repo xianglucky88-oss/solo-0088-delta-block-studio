@@ -24,6 +24,9 @@
 | 重构误差 | 选择同一区间比较原声和解码 | 计算 RMS 与峰值误差 | 指标只比较同帧窗 | `npm run demo -- quality` |
 | 外部容器无参考 | 打开已经编码的容器 | 可直接读取和试听任意合法窗口 | 无参考时不显示误差 | `npm run demo -- external` |
 | 导出片段 | 选择窗口后下载解码 WAV | WAV 只含被选中的样本范围 | 空范围不生成导出 | `npm run demo -- export` |
+| 制作恢复附件 | 同时给旧 DAB 与原始 WAV，填保护区间和字节上限 | 重编码与旧 DAB 逐字节相同才生成 DAP1 附件；附件不超上限 | 不配套提示换回素材；超限告知实际大小并保留上次附件 | `npm run attach-check` |
+| 多附件还原 | 收件人只开 DAB 并装入多件 DAP1 | 保护区还原原始 16 位样值，区外仍是 DAB 解码值；选区与整条截片逐样一致 | 指纹错配、损坏、范围无效、重叠首帧冲突均整件拒绝且不动当前版本 | `npm run attach-check` |
+| 取下附件 | 从已装列表取下单件 | 其余附件覆盖的样值继续保留，取下范围回到 DAB 解码值 | 未知附件不可取下 | `npm run attach-check` |
 
 ## 源码职责
 
@@ -41,7 +44,19 @@
 | 重构误差 | `domain/seek.js`、`domain/decode.js`、`domain/quality.js`、`domain/session.js` |
 | 外部容器无参考 | `domain/file-header.js`、`domain/open-blocks.js`、`domain/decode.js`、`domain/session.js` |
 | 导出片段 | `ui/frame-range.js`、`domain/seek.js`、`domain/decode.js`、`domain/wave-write.js` |
+| 附件制件与逐字节配套闸门 | `domain/attachment-make.js`、`domain/attachment-desk.js`、`domain/attach-format.js`、`domain/attach-codec.js`、`domain/hash.js`、`domain/varint.js` |
+| 多附件装入、冲突与还原 | `domain/restoration.js`、`domain/attach-format.js`、`domain/decode.js`、`ui/attach-panel.js`、`ui/app.js` |
+
+## 恢复附件（DAP1）规则
+
+- 附件是独立于 DAB 交付的小容器（魔数 `DAP1`，扩展名 `.dap`），携带若干 `[begin,end)` 帧区间的原始 16 位样值；帧号从 0 开始，含起点、不含终点，区间可重叠、可跨音块边界。
+- 制件必须同时读取旧 DAB 与原始单声道 WAV：用旧 DAB 的 `blockFrames` 经现有 `encode` 重编码 WAV，结果与旧 DAB 逐字节相同才允许制件；否则提示换回配套素材。
+- 容器头部记录采样率、帧数、块长、DAB 字节数与整份 DAB 的 FNV-1a64 指纹；装入时逐项比对，任一不符即拒绝，同规格的另一份录音不能套用。
+- 附件全部实际字节（含头、目录、载荷、校验和）计入操作者给定上限；超限抛出带实际大小的错误且不替换“上次已备好的附件”。
+- 载荷按区间选择无损 int16 原始或游程编码；容器带 FNV-1a32 校验和，解析严格检查魔数、版本、目录排列、计数与载荷长度。
+- 装入在副本上事务性合并：与已装附件（及同件内重叠区间）逐样核对，按帧号升序报告第一个不同的冲突帧并拒绝整件；损坏、校验失败或范围无效同样不改变当前可听版本。
+- 还原时覆盖帧取附件 Int16 样值，其余帧取 `decode` 的 DAB 值；`restoreRange` 与 `restoreAll` 同一路径，选区试听/WAV 导出与整条还原截片逐样一致。取下附件后由剩余附件重建覆盖层。
 
 ## 验证范围
 
-本地演示使用与浏览器入口相同的领域模块和内置素材，检查结果和边界。专用测试套件留待后续开发。
+本地演示使用与浏览器入口相同的领域模块和内置素材，检查结果和边界。`npm run attach-check` 以题目指定的 8 kHz、4101 帧、块长 1024 分段常量素材核对附件全流程并落盘产物；`npm run demo -- attach` 复用同一场景。专用测试套件留待后续开发。

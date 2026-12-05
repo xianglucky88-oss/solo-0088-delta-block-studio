@@ -47,6 +47,10 @@
     {
       "workflow_id": "export",
       "command": "npm run demo -- export"
+    },
+    {
+      "workflow_id": "attach",
+      "command": "npm run attach-check"
     }
   ]
 }

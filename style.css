@@ -30,3 +30,17 @@ th, td { padding: .4rem; border-bottom: 1px solid var(--line); }
 .files { margin-top:1rem; }
 input[type=number] { width:9ch; }
 @media(max-width:760px) { .workspace { grid-template-columns:1fr; } }
+.attach-panel { margin-top:1.1rem; }
+.attach-panel h3 { font-size:.98rem; margin:.2rem 0 .6rem; }
+.attach-panel .hint { color:var(--text); opacity:.82; font-size:.92rem; }
+.attach-grid { display:grid; grid-template-columns:1fr 1fr; gap:1.2rem; }
+.attach-column { min-width:0; }
+.range-rows { display:flex; flex-direction:column; gap:.4rem; margin:.2rem 0 .8rem; }
+.range-row { display:flex; flex-wrap:wrap; align-items:center; gap:.4rem; }
+.range-row input[type=number] { width:12ch; }
+.range-remove { padding:.3rem .55rem; font-size:.85rem; }
+#attach-status { white-space:pre-wrap; min-height:1.4rem; color:var(--accent); }
+#attach-status[data-failed=true] { color:#ff9f97; }
+#attach-list table { font-size:.9rem; }
+#attach-covered { color:var(--accent); font-size:.9rem; margin:.5rem 0 0; }
+@media(max-width:900px) { .attach-grid { grid-template-columns:1fr; } }

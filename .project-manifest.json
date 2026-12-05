@@ -181,6 +181,30 @@
         "decode",
         "wave-write"
       ]
+    },
+    {
+      "id": "attach",
+      "name": "原始样值恢复附件",
+      "entry": "ui/app.js",
+      "steps": [
+        "同时选择旧 DAB 与配套原始 WAV，填写可重叠的保护区间和字节上限",
+        "按旧 DAB 块长重编码 WAV 并与旧 DAB 逐字节核对后制件",
+        "收件人装入多件 DAP1 附件，重叠逐样核对、冲突整件拒绝",
+        "选区或整条还原供试听与下载 WAV，取下附件后按剩余附件重建"
+      ],
+      "success": "保护区还原原始 16 位样值，关键帧与题目场景一致",
+      "failure": "素材不配套、超限、指纹错配、损坏或范围无效、重叠帧冲突均拒绝且不动当前版本",
+      "verification": "npm run attach-check",
+      "module_ids": [
+        "attachment-make",
+        "attachment-desk",
+        "attach-format",
+        "attach-codec",
+        "restoration",
+        "hash",
+        "varint",
+        "attach-panel"
+      ]
     }
   ],
   "modules": [
@@ -289,8 +313,40 @@
       "path": "domain/wave-write.js"
     },
     {
+      "id": "hash",
+      "path": "domain/hash.js"
+    },
+    {
+      "id": "varint",
+      "path": "domain/varint.js"
+    },
+    {
+      "id": "attach-codec",
+      "path": "domain/attach-codec.js"
+    },
+    {
+      "id": "attach-format",
+      "path": "domain/attach-format.js"
+    },
+    {
+      "id": "attachment-make",
+      "path": "domain/attachment-make.js"
+    },
+    {
+      "id": "attachment-desk",
+      "path": "domain/attachment-desk.js"
+    },
+    {
+      "id": "restoration",
+      "path": "domain/restoration.js"
+    },
+    {
       "id": "app",
       "path": "ui/app.js"
+    },
+    {
+      "id": "attach-panel",
+      "path": "ui/attach-panel.js"
     },
     {
       "id": "codec-files",
@@ -344,7 +400,8 @@
       "内容校验和截断",
       "重构误差",
       "外部容器无参考",
-      "导出片段"
+      "导出片段",
+      "原始样值恢复附件"
     ]
   }
 }
