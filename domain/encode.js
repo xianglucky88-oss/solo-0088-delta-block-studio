@@ -1,8 +1,11 @@
 import { indexBlocks } from './block-layout.js';
 import { headerBytes, validMeta, writeHeader } from './file-header.js';
 import { encodeBlock } from './encode-block.js';
+import { encodeStereo } from './stereo-encode.js';
+import { isStereoSource } from './stereo-source.js';
 
-export function encode(source, blockFrames) {
+export function encode(source, blockFrames, options) {
+  if (isStereoSource(source)) return encodeStereo(source, blockFrames, options);
   const { rate, samples } = source;
   validMeta(rate,samples.length,blockFrames);
   const { index, size }=indexBlocks(samples.length,blockFrames,headerBytes);
