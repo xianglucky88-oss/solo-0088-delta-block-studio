@@ -19,7 +19,26 @@ const server = createServer(async (request, response) => {
       return;
     }
     const body = await readFile(path);
-    response.writeHead(200, { 'Content-Type': type, 'Content-Length': body.length, 'X-Content-Type-Options': 'nosniff' });
+    const baseHeaders = { 'Content-Type': type, 'X-Content-Type-Options': 'nosniff', 'Accept-Ranges': 'bytes' };
+    const range = request.headers.range;
+    if (range) {
+      const match = /^bytes=(\d*)-(\d*)$/.exec(range);
+      const start = match && match[1] !== '' ? Number(match[1]) : NaN;
+      const end = match && match[2] !== '' ? Number(match[2]) : body.length - 1;
+      if (Number.isInteger(start) && start >= 0 && start < body.length && Number.isInteger(end) && end >= start && end < body.length) {
+        const chunk = body.subarray(start, end + 1);
+        response.writeHead(206, {
+          ...baseHeaders,
+          'Content-Length': chunk.length,
+          'Content-Range': `bytes ${start}-${end}/${body.length}`,
+        });
+        response.end(request.method === 'GET' ? chunk : undefined);
+        return;
+      }
+      response.writeHead(416, { 'Content-Range': `bytes */${body.length}` }).end();
+      return;
+    }
+    response.writeHead(200, { ...baseHeaders, 'Content-Length': body.length });
     response.end(request.method === 'GET' ? body : undefined);
   } catch {
     response.writeHead(404).end();

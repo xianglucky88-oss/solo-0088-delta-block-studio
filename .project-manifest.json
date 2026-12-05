@@ -181,6 +181,34 @@
         "decode",
         "wave-write"
       ]
+    },
+    {
+      "id": "range-delivery",
+      "name": "DABX字节范围交付",
+      "entry": "ui/app.js",
+      "steps": [
+        "打开 DABX 时只读封装头与可核对索引",
+        "点十几帧片段后只读取覆盖音块并核对帧范围、编码长度与校验",
+        "远处坏块不影响近处试听；坏选区精确定位且保留上次试听",
+        "可另做整条录音检查，界面区分区间已校验与整条已校验",
+        "原 .dab 文件继续走原严格打开方式"
+      ],
+      "success": "短试听只读覆盖块且样值等同全量解码切片；错位块与坏块被定位拒绝",
+      "failure": "索引/头校验失败拒绝打开；坏块区间明确报错且不覆盖上次已证实试听",
+      "verification": "npm run demo -- rangeFarBad",
+      "module_ids": [
+        "range-format",
+        "range-open",
+        "range-source",
+        "range-block",
+        "range-audition",
+        "range-decode",
+        "range-verify",
+        "range-session",
+        "range-container",
+        "read-audio-file",
+        "app"
+      ]
     }
   ],
   "modules": [
@@ -259,6 +287,42 @@
     {
       "id": "read-block",
       "path": "domain/read-block.js"
+    },
+    {
+      "id": "range-audition",
+      "path": "domain/range-audition.js"
+    },
+    {
+      "id": "range-block",
+      "path": "domain/range-block.js"
+    },
+    {
+      "id": "range-container",
+      "path": "domain/range-container.js"
+    },
+    {
+      "id": "range-decode",
+      "path": "domain/range-decode.js"
+    },
+    {
+      "id": "range-format",
+      "path": "domain/range-format.js"
+    },
+    {
+      "id": "range-open",
+      "path": "domain/range-open.js"
+    },
+    {
+      "id": "range-session",
+      "path": "domain/range-session.js"
+    },
+    {
+      "id": "range-source",
+      "path": "domain/range-source.js"
+    },
+    {
+      "id": "range-verify",
+      "path": "domain/range-verify.js"
     },
     {
       "id": "riff",

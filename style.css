@@ -29,4 +29,11 @@ th, td { padding: .4rem; border-bottom: 1px solid var(--line); }
 .comparison h2 { margin:.7rem 0 .4rem; }
 .files { margin-top:1rem; }
 input[type=number] { width:9ch; }
+.verify-status { min-height:1.4rem; font-weight:600; margin-bottom:.25rem; }
+.verify-status[data-state=range], .verify-status[data-state=whole] { color: var(--accent); }
+.verify-status[data-state=error] { color: #ff9f97; }
+.verify-status[data-state=idle] { color: var(--text); font-weight:400; opacity:.85; }
+.verify-detail { font-size:.86rem; color:#b9c4d4; min-height:1.2em; margin-top:0; }
+.verify-detail[data-failed=true] { color:#ff9f97; }
+#check-all { margin-bottom:.2rem; }
 @media(max-width:760px) { .workspace { grid-template-columns:1fr; } }
